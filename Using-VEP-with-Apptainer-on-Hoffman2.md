@@ -1,18 +1,3 @@
----
-title: "Using VEP with Apptainer on Hoffman2"
-author: "Samantha Niles-Jensen"
-date: "2023-09-29"
-output: 
-  html_document:
-    toc: true
-    toc_float: true
-
----
-
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-```
-
 Variant Effect Predictor (VEP) is a powerful variant annotation tool from the Ensembl database. You can use it to predict the consequence of coding variation (stop gained, missense, etc) or to add annotations from dozens of other sources (1000G allele frequency, SpliceAI predictions, ClinVar phenotypes, etc). You can provide VEP with [VCF or text imput files](http://useast.ensembl.org/info/docs/tools/vep/vep_formats.html#default) to get annotations. You can also choose the output file type. I generally choose tab-delimited output since that works the best for processing with R, but you can [read more](http://useast.ensembl.org/info/docs/tools/vep/vep_formats.html#defaultout) to learn how to annotate VCFs or output differently formatted files.
 
 [VEP online](https://useast.ensembl.org/Tools/VEP) has file size limits that much of our data doesn't fit under, so I was trying to get the command line version to work on Hoffman2. Installing the dependencies was difficult so I decided to use [the Docker version](http://useast.ensembl.org/info/docs/tools/vep/script/vep_download.html#docker). Docker is a tool that allows for mounting of an independent computing environment on any computer. The environment, called a [container](https://en.wikipedia.org/wiki/Containerization_(computing)), has all the necessary code and dependencies for a given program to run regardless of which system it is run on.  Unfortunately, while I could download the VEP Docker object easily, the Docker command line tool used to interact with it still requires root access, which we don't have on Hoffman2. I found a way to do it with another container management tool, [Apptainer](https://apptainer.org/docs/user/main/introduction.html), which does work on Hoffman2 (see [IDRE documentation](https://www.hoffman2.idre.ucla.edu/Using-H2/Software/Software.html#containers)).
